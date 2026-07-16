@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invest Cannabis - Guia de Investimento em Cannabis</title>
+    <style>
+        /* ========== RESET & BASE ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f4f7f4;
+            color: #1e2e1e;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: #2d7a2d;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ========== HEADER ========== */
+        header {
+            background: linear-gradient(135deg, #0a1f0a, #1a4a1a);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo h1 {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .logo h1 span {
+            color: #7bc77b;
+        }
+
+        .logo p {
+            font-size: 13px;
+            opacity: 0.8;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #d4e8d4;
+            font-weight: 500;
+            transition: 0.3s;
+            font-size: 15px;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 4px;
+        }
+
+        .nav-links a:hover {
+            color: #7bc77b;
+            border-bottom-color: #7bc77b;
+        }
+
+        .btn-header {
+            background: #7bc77b;
+            color: #0a1f0a;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: 700;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-header:hover {
+            background: #a8dba8;
+            transform: scale(1.05);
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            background: linear-gradient(135deg, #0d260d, #1a4a1a, #0d260d);
+            color: white;
+            padding: 70px 0 60px 0;
+            text-align: center;
+            border-bottom: 4px solid #7bc77b;
+        }
+
+        .hero h2 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .hero h2 span {
+            color: #7bc77b;
+        }
+
+        .hero p {
+            font-size: 19px;
+            max-width: 700px;
+            margin: 0 auto 25px auto;
+            opacity: 0.9;
+        }
+
+        .hero .badge {
+            display: inline-block;
+            background: rgba(123, 199, 123, 0.2);
+            border: 1px solid #7bc77b;
+            padding: 8px 25px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #7bc77b;
+        }
+
+        .hero .badge strong {
+            font-size: 18px;
+        }
+
+        /* ========== SEÇÕES ========== */
+        section {
+            padding: 60px 0;
+            border-bottom: 1px solid #e0ebe0;
+        }
+
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 30px;
+            font-weight: 700;
+            color: #0d260d;
+            margin-bottom: 15px;
+        }
+
+        .section-title span {
+            color: #2d7a2d;
+        }
+
+        .section-subtitle {
+            font-size: 17px;
+            color: #4a5a4a;
+            margin-bottom: 30px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+            transition: 0.3s;
+            border: 1px solid #e8f0e8;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-color: #7bc77b;
+        }
+
+        .card .icone {
+            font-size: 38px;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .card h3 {
+            font-size: 19px;
+            color: #0d260d;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #4a5a4a;
+            line-height: 1.7;
+        }
+
+        .card .tag {
+            display: inline-block;
+            background: #e8f0e8;
+            color: #2d7a2d;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 3px 12px;
+            border-radius: 20px;
+            margin-top: 10px;
+        }
+
+        /* ========== LISTA DE EMPRESAS ========== */
+        .empresa-item {
+            background: white;
+            border-radius: 12px;
+            padding: 18px 22px;
+            margin-bottom: 12px;
+            border-left: 4px solid #2d7a2d;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .empresa-item .nome {
+            font-weight: 700;
+            color: #0d260d;
+            font-size: 16px;
+        }
+
+        .empresa-item .desc {
+            font-size: 14px;
+            color: #4a5a4a;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .empresa-item .bolsa {
+            font-size: 13px;
+            background: #f0f7f0;
+            padding: 4px 14px;
+            border-radius: 20px;
+            color: #2d7a2d;
+            font-weight: 600;
+        }
+
+        /* ========== ETF ========== */
+        .etf-card {
+            background: white;
+            border-radius: 14px;
+            padding: 22px;
+            border: 1px solid #e8f0e8;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+            transition: 0.3s;
+        }
+
+        .etf-card:hover {
+            border-color: #7bc77b;
+            transform: translateY(-3px);
+        }
+
+        .etf-card .codigo {
+            font-size: 22px;
+            font-weight: 800;
+            color: #2d7a2d;
+        }
+
+        .etf-card .nome {
+            font-weight: 600;
+            color: #0d260d;
+            margin: 5px 0;
+        }
+
+        .etf-card .detalhe {
+            font-size: 14px;
+            color: #4a5a4a;
+        }
+
+        /* ========== FUNDOS BRASIL ========== */
+        .fundo-item {
+            background: white;
+            border-radius: 12px;
+            padding: 20px 24px;
+            border: 1px solid #e8f0e8;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            transition: 0.3s;
+        }
+
+        .fundo-item:hover {
+            border-color: #7bc77b;
+        }
+
+        .fundo-item .nome-fundo {
+            font-weight: 700;
+            color: #0d260d;
+            font-size: 17px;
+        }
+
+        .fundo-item .info {
+            font-size: 14px;
+            color: #4a5a4a;
+        }
+
+        .fundo-item .tag-fundo {
+            background: #2d7a2d;
+            color: white;
+            padding: 4px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* ========== FORMULÁRIO ========== */
+        .form-card {
+            background: white;
+            border-radius: 16px;
+            padding: 35px 40px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            border: 1px solid #e8f0e8;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .form-card .campo {
+            margin-bottom: 18px;
+        }
+
+        .form-card label {
+            display: block;
+            font-weight: 600;
+            color: #0d260d;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .form-card input,
+        .form-card select,
+        .form-card textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #dce8dc;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: 0.3s;
+            outline: none;
+            background: #fafcfa;
+        }
+
+        .form-card input:focus,
+        .form-card select:focus,
+        .form-card textarea:focus {
+            border-color: #2d7a2d;
+            box-shadow: 0 0 0 4px rgba(45, 122, 45, 0.1);
+        }
+
+        .form-card textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn-submit {
+            background: #1a4a1a;
+            color: white;
+            padding: 14px 40px;
+            border: none;
+            border-radius: 30px;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+        }
+
+        .btn-submit:hover {
+            background: #2d7a2d;
+            transform: scale(1.02);
+            box-shadow: 0 8px 25px rgba(45, 122, 45, 0.3);
+        }
+
+        /* ========== RODAPÉ ========== */
+        footer {
+            background: #0a1f0a;
+            color: #b0c8b0;
+            padding: 40px 0 25px 0;
+            margin-top: 20px;
+        }
+
+        footer .container {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        footer h4 {
+            color: #7bc77b;
+            margin-bottom: 12px;
+            font-size: 17px;
+        }
+
+        footer p,
+        footer a {
+            font-size: 14px;
+            color: #b0c8b0;
+            line-height: 1.8;
+        }
+
+        footer a:hover {
+            color: #7bc77b;
+        }
+
+        footer .copy {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding-top: 25px;
+            border-top: 1px solid #1a3a1a;
+            font-size: 13px;
+            color: #6a8a6a;
+        }
+
+        /* ========== RESPONSIVO ========== */
+        @media (max-width: 900px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            .grid-3 {
+                grid-template-columns: 1fr 1fr;
+            }
+            footer .container {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero h2 {
+                font-size: 28px;
+            }
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+            .nav-links {
+                gap: 12px;
+            }
+            .nav-links a {
+                font-size: 13px;
+            }
+            .form-card {
+                padding: 25px 20px;
+            }
+            .empresa-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .fundo-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            header .container {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== HEADER ========== -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>🌿 Invest<span>Cannabis</span></h1>
+                <p>Guia de Investimento no Mercado Internacional</p>
+            </div>
+            <nav class="nav-links">
+                <a href="#sobre">Sobre</a>
+                <a href="#acoes">Ações</a>
+                <a href="#etfs">ETFs</a>
+                <a href="#fundos">Fundos</a>
+                <a href="#contato">Contato</a>
+            </nav>
+            <a href="#contato" class="btn-header">Começar Investir</a>
+        </div>
+    </header>
+
+    <!-- ========== HERO ========== -->
+    <section class="hero">
+        <div class="container">
+            <div class="badge">
+                📈 Mercado global estimado em <strong>US$ 103,9 bilhões</strong> até 2024
+            </div>
+            <h2>Invista no <span>futuro da Cannabis</span></h2>
+            <p>
+                O mercado de cannabis legal cresce exponencialmente. Descubra como pode
+                aproveitar esta oportunidade com segurança, informação e estratégia.
+            </p>
+        </div>
+    </section>
+
+    <!-- ========== SOBRE ========== -->
+    <section id="sobre">
+        <div class="container">
+            <h2 class="section-title">🌱 Por que investir em <span>Cannabis</span>?</h2>
+            <p class="section-subtitle">
+                O setor combina inovação, sustentabilidade e alto potencial de retorno.
+                Conheça os principais motivos para entrar agora neste mercado.
+            </p>
+            <div class="grid-3">
+                <div class="card">
+                    <span class="icone">💰</span>
+                    <h3>Mercado em Expansão</h3>
+                    <p>Projeção de US$ 103,9 bilhões até 2024, com crescimento anual acima de 20% em mercados regulados.</p>
+                    <span class="tag">Alto potencial</span>
+                </div>
+                <div class="card">
+                    <span class="icone">🧪</span>
+                    <h3>Inovação &amp; Ciência</h3>
+                    <p>Empresas líderes investem em pesquisa, desenvolvimento de fármacos e produtos com valor agregado.</p>
+                    <span class="tag">Tecnologia</span>
+                </div>
+                <div class="card">
+                    <span class="icone">🌍</span>
+                    <h3>Mercado Global</h3>
+                    <p>Invista em empresas listadas nos EUA, Canadá e Reino Unido, ou em fundos que acompanham o setor.</p>
+                    <span class="tag">Internacional</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== AÇÕES ========== -->
+    <section id="acoes" style="background:#f8fbf8;">
+        <div class="container">
+            <h2 class="section-title">📊 Empresas de <span>Cannabis</span> para investir</h2>
+            <p class="section-subtitle">
+                Conheça algumas das maiores e mais sólidas empresas do setor, com ações negociadas nas principais bolsas.
+            </p>
+
+            <div class="empresa-item">
+                <span class="nome">Canopy Growth Corporation</span>
+                <span class="desc">Produtora de cannabis medicinal com foco em pesquisa e inovação.</span>
+                <span class="bolsa">NASDAQ / TSX</span>
+            </div>
+            <div class="empresa-item">
+                <span class="nome">GW Pharmaceuticals</span>
+                <span class="desc">Biotecnologia, criadora do Epidiolex, primeiro medicamento à base de cannabis aprovado pela FDA.</span>
+                <span class="bolsa">NASDAQ</span>
+            </div>
+            <div class="empresa-item">
+                <span class="nome">Aphria Inc.</span>
+                <span class="desc">Grande produtora canadense, focada em produtos medicinais e de uso adulto.</span>
+                <span class="bolsa">TSX / NASDAQ</span>
+            </div>
+            <div class="empresa-item">
+                <span class="nome">Aurora Cannabis Inc.</span>
+                <span class="desc">Presente em 25 países, com marcas como CanniMed, MedReleaf e Aurora.</span>
+                <span class="bolsa">TSX / NASDAQ</span>
+            </div>
+            <div class="empresa-item">
+                <span class="nome">Tilray Brands</span>
+                <span class="desc">Empresa global com operações em pesquisa, cultivo e produção de cannabis.</span>
+                <span class="bolsa">NASDAQ</span>
+            </div>
+
+            <p style="margin-top:20px;font-size:14px;color:#4a5a4a;">
+                💡 <strong>Dica:</strong> Invista através de corretoras internacionais para aceder a estas ações.
+            </p>
+        </div>
+    </section>
+
+    <!-- ========== ETFs ========== -->
+    <section id="etfs">
+        <div class="container">
+            <h2 class="section-title">📈 ETFs de <span>Cannabis</span></h2>
+            <p class="section-subtitle">
+                Fundos negociados em bolsa que reúnem as principais empresas do setor numa só aplicação.
+            </p>
+
+            <div class="grid-3">
+                <div class="etf-card">
+                    <div class="codigo">HMMJ.TO</div>
+                    <div class="nome">Horizons Marijuana Life Sciences ETF</div>
+                    <div class="detalhe">📌 Bolsa de Toronto (Canadá)</div>
+                    <div class="detalhe">🌿 Maior ETF de cannabis do mundo</div>
+                </div>
+                <div class="etf-card">
+                    <div class="codigo">YOLO</div>
+                    <div class="nome">AdvisorShares Pure Cannabis ETF</div>
+                    <div class="detalhe">📌 NYSE Arca (EUA)</div>
+                    <div class="detalhe">🌿 24 empresas, com Organigram, Green Organic Dutchman e Aphria</div>
+                </div>
+                <div class="etf-card">
+                    <div class="codigo">MJ</div>
+                    <div class="nome">ETFMG Alternative Harvest</div>
+                    <div class="detalhe">📌 NYSE (Nova Iorque)</div>
+                    <div class="detalhe">🌿 Referência internacional, com Canopy, Aurora e Tilray</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FUNDOS BRASIL ========== -->
+    <section id="fundos" style="background:#f8fbf8;">
+        <div class="container">
+            <h2 class="section-title">🇧🇷 Fundos de investimento em <span>Cannabis</span> no Brasil</h2>
+            <p class="section-subtitle">
+                Opções para investidores brasileiros que querem exposição ao mercado de cannabis sem sair do país.
+            </p>
+
+            <div class="fundo-item">
+                <div>
+                    <div class="nome-fundo">Trend Cannabis FIM (XP)</div>
+                    <div class="info">Fundo passivo que acompanha o ETF MJ. Disponível para investidores em geral.</div>
+                </div>
+                <span class="tag-fundo">Aberto a todos</span>
+            </div>
+
+            <div class="fundo-item">
+                <div>
+                    <div class="nome-fundo">Vitreo Canabidiol FIA IE</div>
+                    <div class="info">Focado em papéis do setor de cannabis. Exclusivo para investidores qualificados.</div>
+                </div>
+                <span class="tag-fundo">Investidor Qualificado</span>
+            </div>
+
+            <div class="fundo-item">
+                <div>
+                    <div class="nome-fundo">The Green Hub</div>
+                    <div class="info">Aceleradora de startups do ecossistema cannabis. Investimento direto em projetos inovadores.</div>
+                </div>
+                <span class="tag-fundo">Startups</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CONTATO / FORMULÁRIO ========== -->
+    <section id="contato">
+        <div class="container">
+            <h2 class="section-title" style="text-align:center;">📩 Quer <span>saber mais</span> sobre investimentos?</h2>
+            <p class="section-subtitle" style="text-align:center; max-width:600px;margin-left:auto;margin-right:auto;">
+                Deixe o seu contacto e receba informações, análises e oportunidades exclusivas.
+            </p>
+
+            <div class="form-card">
+                <form id="formInvestimento" onsubmit="return false;">
+                    <div class="campo">
+                        <label for="nomeInvestidor">Nome completo <span style="color:#dc3545;">*</span></label>
+                        <input type="text" id="nomeInvestidor" placeholder="Seu nome" required>
+                    </div>
+                    <div class="campo">
+                        <label for="emailInvestidor">E-mail <span style="color:#dc3545;">*</span></label>
+                        <input type="email" id="emailInvestidor" placeholder="seu@email.com" required>
+                    </div>
+                    <div class="campo">
+                        <label for="telefoneInvestidor">Telefone</label>
+                        <input type="text" id="telefoneInvestidor" placeholder="+351 900 000 000">
+                    </div>
+                    <div class="campo">
+                        <label for="interesse">Área de interesse</label>
+                        <select id="interesse">
+                            <option value="">Selecione...</option>
+                            <option value="acoes">Ações de empresas</option>
+                            <option value="etfs">ETFs de cannabis</option>
+                            <option value="fundos">Fundos de investimento</option>
+                            <option value="startups">Startups &amp; aceleração</option>
+                            <option value="outro">Outro</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="mensagem">Mensagem</label>
+                        <textarea id="mensagem" placeholder="Diga-nos como podemos ajudá-lo..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit" id="btnEnviar">🌿 Enviar e receber novidades</button>
+                </form>
+
+                <!-- Mensagem de sucesso -->
+                <div id="mensagemSucesso" style="display:none; margin-top:20px; padding:15px; background:#d4edda; border-radius:10px; color:#155724; text-align:center; font-weight:600;">
+                    ✅ Mensagem enviada com sucesso!<br>
+                    <span style="font-weight:400; font-size:14px;">Em breve receberá novidades sobre o mercado de cannabis.</span>
+                    <br><br>
+                    <span style="font-weight:400; font-size:13px; color:#1e3b55;">
+                        📧 Cópia enviada para <strong>alexandrebrauno@finro.org</strong>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== RODAPÉ ========== -->
+    <footer>
+        <div class="container">
+            <div>
+                <h4>🌿 InvestCannabis</h4>
+                <p>
+                    Guia independente para investidores que querem explorar o mercado de cannabis
+                    com informação atualizada, análise de riscos e oportunidades.
+                </p>
+                <p style="margin-top:10px;">
+                    📧 <a href="mailto:alexandrebrauno@finro.org">alexandrebrauno@finro.org</a>
+                </p>
+            </div>
+            <div>
+                <h4>Links rápidos</h4>
+                <a href="#sobre">Sobre o mercado</a><br>
+                <a href="#acoes">Empresas</a><br>
+                <a href="#etfs">ETFs</a><br>
+                <a href="#fundos">Fundos no Brasil</a><br>
+                <a href="#contato">Contacto</a>
+            </div>
+            <div>
+                <h4>Disclaimer</h4>
+                <p style="font-size:13px;">
+                    Este site é informativo e não constitui aconselhamento financeiro.
+                    Consulte sempre um especialista antes de tomar decisões de investimento.
+                </p>
+                <p style="font-size:13px;margin-top:8px;">
+                    🌱 <strong>Invista com responsabilidade.</strong>
+                </p>
+            </div>
+            <div class="copy">
+                &copy; 2026 InvestCannabis - Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== SCRIPT ========== -->
+    <script>
+        (function() {
+            const form = document.getElementById('formInvestimento');
+            const btnEnviar = document.getElementById('btnEnviar');
+            const mensagemSucesso = document.getElementById('mensagemSucesso');
+
+            // Dados para o e-mail (simulação)
+            const emailDestino = 'alexandrebrauno@finro.org';
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                // Validação simples
+                const nome = document.getElementById('nomeInvestidor').value.trim();
+                const email = document.getElementById('emailInvestidor').value.trim();
+
+                if (!nome || !email) {
+                    alert('⚠️ Por favor, preencha o nome e o e-mail.');
+                    return;
+                }
+
+                // Recolher dados
+                const telefone = document.getElementById('telefoneInvestidor').value.trim() || 'Não informado';
+                const interesse = document.getElementById('interesse').value || 'Não selecionado';
+                const mensagem = document.getElementById('mensagem').value.trim() || 'Sem mensagem adicional.';
+
+                // Simular envio para o e-mail
+                console.log('📧 Enviando para: ' + emailDestino);
+                console.log('📄 Nome: ' + nome);
+                console.log('📧 E-mail: ' + email);
+                console.log('📞 Telefone: ' + telefone);
+                console.log('📌 Interesse: ' + interesse);
+                console.log('💬 Mensagem: ' + mensagem);
+
+                // Mostrar mensagem de sucesso
+                mensagemSucesso.style.display = 'block';
+                mensagemSucesso.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+                // Desabilitar botão
+                btnEnviar.disabled = true;
+                btnEnviar.textContent = '✅ Enviado com sucesso!';
+                btnEnviar.style.background = '#28a745';
+
+                // Limpar formulário (opcional)
+                // form.reset();
+            });
+
+            console.log('🌿 Site InvestCannabis carregado.');
+            console.log('📧 Os dados serão enviados para: ' + emailDestino);
+        })();
+    </script>
+
+</body>
+</html>
